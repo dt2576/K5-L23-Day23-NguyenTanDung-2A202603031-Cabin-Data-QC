@@ -28,13 +28,13 @@ P002 có `cab_2074.mp4` ở train và năm file khác ở test, nên cần chia 
 
 `ket-qua/doi_chieu_hoso_quang.csv` đối chiếu lại 24 issue với bảng nguồn bằng `src/doi_chieu_hoso_quang.py`, không gọi hai checker TODO-1/2. Kết quả: 24/24 khớp dữ liệu nguồn. Đây là kiểm tra dữ liệu bổ sung, không thay xác nhận kiểm chéo của Hùng.
 
-Riêng TODO-1/2 trên CAB-L01 ghép được 9/9 lỗi thuộc phạm vi, không có cờ nhầm; 17 cờ máy gồm 8 cờ trùng theo grader vì nhiều file dùng chung phiếu. Các tỷ lệ 100% ở đây chỉ thuộc TODO-1/2. Toàn script hiện tại có precision 94,1%, recall 61,5% và chưa đạt mục tiêu recall nhóm. CAB-B01 không có đáp án để kết luận điểm.
+Riêng TODO-1/2 trên CAB-L01 ghép được 9/9 lỗi thuộc phạm vi, không có cờ nhầm; 17 cờ máy gồm 8 cờ trùng theo grader vì nhiều file dùng chung phiếu. Các tỷ lệ 100% ở đây chỉ thuộc TODO-1/2. Bản tích hợp sau sửa GPS có precision bắt buộc 92,9%, recall 100% và 29/29 kiểm thử đạt. CAB-B01 không có đáp án để kết luận điểm.
 
-## Gộp issue và việc chờ nhóm
+## Gộp issue và kiểm chéo
 
 Chỉ nhận dòng đã kiểm có bằng chứng, điều khoản, quyết định và người xử lý. `gop_issue.py` ghép theo phần, đối tượng, vị trí và quy tắc; không đếm lại cùng cờ. Chương trình báo lỗi nếu hai bản kiểm mâu thuẫn hoặc issue không còn trong report hiện tại. Đủ 24 dòng hồ sơ vẫn thiếu nếu chưa kiểm tất cả OMS cao và chưa có mẫu DMS/OMS.
 
-Sau khi nhóm xong: Dũng tích hợp code và sinh report cuối; Hùng kiểm chéo hồ sơ; Quang nhận landmark của Dũng để mở frame đối chiếu; nhận CSV DMS/OMS rồi chạy lại công cụ gộp. Chỉ chốt mã issue cuối để Dũng dẫn trong Ô 4 sau bước này.
+Đã nhận đủ sáu nguồn CSV và gộp 55 issue, đủ 12/12 OMS cao. Hùng đã xác nhận 24 hồ sơ trong báo cáo của Hùng; Quang đã kiểm chéo 8 landmark, ghi tại ket-qua/kiem_cheo_landmark_quang.csv. Dũng cần tích hợp bản cập nhật Quang và chọn commit cuối để nộp.
 
 ## Ô 5 và nộp bài
 

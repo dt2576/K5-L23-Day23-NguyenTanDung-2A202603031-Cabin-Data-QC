@@ -88,10 +88,16 @@ def diem_dung_duoc(L, clip, frame):
 # ĐÃ CÓ SẴN — bản cơ bản theo video
 # =====================================================================
 def hoso_danh_tinh_co_ban(L):
-    """Video Day 23 · chặng 2: check_danh_tinh.py. Chỉ bắt dạng Ho_Ten và chữ GPS."""
-    bt = re.compile(r"[A-Z][a-z]+_[A-Z][a-z]+|GPS|gps")
+    """Bắt dạng Ho_Ten hoặc GPS kèm cặp vĩ độ/kinh độ hợp lệ, không cờ chữ GPS đơn lẻ."""
+    bt = re.compile(r"[A-Z][a-z]+_[A-Z][a-z]+")
+    gps = re.compile(
+        r"\bgps\b\s*[:=]?\s*([+-]?\d{1,3}(?:\.\d+)?)\s*[,;]\s*"
+        r"([+-]?\d{1,3}(?:\.\d+)?)(?![\d.])", re.IGNORECASE)
     for r in L["manifest"]:
-        if bt.search(r["file"] + " " + r["ghi_chu"]):
+        noi_dung = r["file"] + " " + r["ghi_chu"]
+        co_toa_do = any(-90 <= float(m[1]) <= 90 and -180 <= float(m[2]) <= 180
+                       for m in gps.finditer(noi_dung))
+        if bt.search(noi_dung) or co_toa_do:
             flag("hoso", r["file"], "file+ghi_chu", "danh_tinh", "cao", "Ô 2", "DANH TINH")
 
 def hoso_thieu_phieu_co_ban(L):
