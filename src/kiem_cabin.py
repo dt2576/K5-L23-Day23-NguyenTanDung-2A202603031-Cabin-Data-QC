@@ -23,6 +23,9 @@ chạy thử trên dòng sai cố ý và dòng đúng trước khi tin; không d
 import argparse, csv, json, math, os, re, statistics
 from collections import Counter, defaultdict
 
+import numpy as np
+from PIL import Image, ImageDraw
+
 from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIEM, GHE,
                          THUOC_TINH_PERSON, CAP_POSE, MOC_DAU, NGUONG_POSE_VISIBLE,
                          doc_csv, ear_mat, mar, runs, doc_coco)
@@ -409,6 +412,16 @@ def todo5_bai3_cau_truc(L):
 
     pass
 
+def _ve_mat_na(a, w, h):
+    """Vẽ HỢP mọi polygon của annotation ra mảng bool (h, w).
+    Mặt nạ có thể gồm nhiều polygon (vd tách đôi quanh bàn tay đặt trên dây)."""
+    im = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(im)
+    for poly in a.get("segmentation") or []:
+        if len(poly) >= 6:  # ít nhất 3 đỉnh
+            d.polygon([(poly[i], poly[i + 1]) for i in range(0, len(poly), 2)], fill=1)
+    return np.array(im, dtype=bool)
+
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
     - person belt=fastened mà ghế đó không có mặt nạ part=diagonal;
@@ -416,7 +429,55 @@ def todo6_bai2_mat_na(L):
     - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
     Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
     """
-    pass
+    ten = L["ten_lop"]
+    kt = {im["id"]: (im["width"], im["height"]) for im in L["coco"]["images"]}
+    for img, anns in L["anh"].items():
+        w, h = kt[img]
+        persons = [a for a in anns if ten[a["category_id"]] == "person"]
+        belts = [a for a in anns if ten[a["category_id"]] == "seatbelt"]
+        mn = {b["id"]: _ve_mat_na(b, w, h) for b in belts}
+        cheo = [b for b in belts if b.get("attributes", {}).get("part") == "diagonal"]
+        ghe_co_cheo = {b["attributes"].get("seat") for b in cheo}
+
+        # (1) belt=fastened nhưng ghế không có mặt nạ dây chéo
+        for p in persons:
+            at = p.get("attributes", {})
+            if at.get("belt") == "fastened" and at.get("seat") and at["seat"] not in ghe_co_cheo:
+                goi_y = ("; person occluded: mở ảnh xem ngực có bị che không "
+                         "(nếu che thì belt nên là unknown) và seat có đúng theo hông không"
+                         if at.get("occluded") else "")
+                flag("oms", img, f"ann={p['id']}", "thieu_mat_na", "cao", "Bài 2",
+                     f"belt=fastened ở {at['seat']} nhưng không có mặt nạ diagonal{goi_y}")
+
+        # (2) cổ tay Visible (10, 11) nằm trong mặt nạ dây chéo
+        for p in persons:
+            pts = L["pose"].get(p["id"], {})
+            trung = defaultdict(list)  # mask id -> các cổ tay nằm trong
+            for k in (10, 11):
+                r = pts.get(k)
+                if not r or r["x"] == "" or r["occluded"] != "0" or r["outside"] != "0":
+                    continue  # chỉ xét điểm Visible
+                x, y = int(float(r["x"])), int(float(r["y"]))
+                if not (0 <= x < w and 0 <= y < h):
+                    continue
+                for b in cheo:
+                    if mn[b["id"]][y, x]:
+                        trung[b["id"]].append(f"{k}({x},{y})")
+            for bid, ds in trung.items():
+                flag("oms", img, f"ann={bid};{p['id']}", "mat_na_phu_tay", "cao", "Bài 2",
+                     f"cổ tay Visible nằm trong mặt nạ diagonal: {', '.join(ds)}")
+
+        # (3) hai mặt nạ trùng > 30% diện tích mặt nạ nhỏ hơn
+        for i in range(len(belts)):
+            for j in range(i + 1, len(belts)):
+                a, b = belts[i], belts[j]
+                nho = min(mn[a["id"]].sum(), mn[b["id"]].sum())
+                if nho == 0:
+                    continue
+                tl = (mn[a["id"]] & mn[b["id"]]).sum() / nho
+                if tl > 0.30:
+                    flag("oms", img, f"ann={a['id']};{b['id']}", "mat_na_trung", "cao", "Bài 2",
+                         f"trùng {tl:.0%} mặt nạ nhỏ ({a['attributes'].get('part')}/{b['attributes'].get('part')})")
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).
