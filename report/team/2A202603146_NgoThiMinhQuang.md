@@ -20,10 +20,20 @@ Rà soát bổ sung bằng `src/doi_chieu_hoso_quang.py`, đối chiếu trực 
 
 Một mã phiếu tồn tại chưa chứng minh file được dùng hợp lệ: cần kiểm đúng người và trạng thái/tick. Synthetic không có phiếu là hợp lệ nhưng synthetic ở test vẫn là lỗi chia tập. Nhiều file dùng chung phiếu sai cần được rà từng file; grader có thể gom chúng thành một lỗi gốc.
 
-## Bàn giao và phần còn chờ
+## Bàn giao ban đầu trước tích hợp
 
 Hùng chưa kiểm chéo các issue hồ sơ. Dũng chưa cung cấp kết quả TODO-5 để Quang kiểm chéo landmark. TODO-3…7 còn trống trong checkout này, vì vậy report hiện tại chưa phải report nhóm cuối.
 
 Toàn script hiện tại trên CAB-L01: 25 cờ, precision bắt buộc 94,1%, recall 61,5% (16/26), chưa đạt recall 80% của nhóm. CAB-B01 hiện có 32 cờ; không có đáp án để tính điểm lô chấm. Issue list hiện có 24 cờ hồ sơ nhưng còn thiếu xác nhận OMS cao: ảnh 3 `ann=15;18` (`trung_ghe`), ảnh 9 `ann=51` (`tre_ghe_lai`), ảnh 12 `ann=85` (`thieu_thuoc_tinh`), cùng mẫu DMS/landmark.
 
 Sau khi ghép code và nhận CSV kiểm của các thành viên, chạy lại report rồi gộp lại issue. Chưa chốt Ô 4 hoặc quyết định lô thay Dũng. Ô 5 đặt trong `local/`, cần cá nhân tự chấm và nộp riêng; chưa nộp LMS.
+
+## Cập nhật sau khi kéo bản tích hợp và sửa cờ GPS
+
+Đã cập nhật nhánh Quang theo main tại `5d48972`, nhận đủ TODO-1…7 và các issue nhóm đã gộp. Những số liệu và mục chờ phía trên mô tả lần bàn giao ban đầu.
+
+Sửa `hoso_danh_tinh_co_ban`: không gắn cờ chỉ vì có chữ GPS. Chỉ nhận GPS kèm cặp số vĩ độ/kinh độ, ngăn cách bởi dấu phẩy hoặc chấm phẩy, với vĩ độ trong [-90, 90] và kinh độ trong [-180, 180]. Giữ nguyên kiểm tên dạng Ho_Ten. Quy tắc cơ bản chưa bao phủ mọi cách ghi tọa độ như DMS hoặc tọa độ không có từ GPS.
+
+Ca CAB-L01-032 (`cab_2019.mp4`, ghi chú `GPS tắt`) không còn cờ; CAB-L01-031 (`cab_2006.mp4`, `GPS 10.7769,106.7009`) vẫn có cờ danh tính. Thêm 5 bài kiểm thử hồi quy, kiểm cả GPS đơn lẻ, tọa độ thật, số ngoài miền, tọa độ thiếu và tên người. Cả 29 bài kiểm thử tích hợp đều đạt.
+
+Report tái tạo sau sửa: CAB-L01 có 40 cờ; precision bắt buộc 92,9%, recall 100% (26/26), điểm script bắt buộc 40/40 trên lô luyện. CAB-B01 có 57 cờ, chỉ bỏ cờ GPS không có tọa độ so với bản main trước sửa; dữ liệu đầu vào giữ nguyên. Issue list nhóm vẫn có 55 dòng, không chứa cờ GPS vừa bỏ. Đây là sửa lỗi checker, không phải sửa nhãn hoặc hồ sơ nguồn.

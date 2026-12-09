@@ -16,10 +16,10 @@ lại checker trên CAB-B01 và thu được kết quả sau:
 
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
 |---|---|---:|---:|
-| Hồ sơ | 887 dòng thuộc 5 bảng CSV | 27 | 24 |
+| Hồ sơ | 887 dòng thuộc 5 bảng CSV | 26 | 23 |
 | DMS | 8 clip / 2.880 frame | 19 | 15 |
 | OMS | 40 ảnh / 264 annotation | 12 | 12 |
-| Tổng | | 58 | 51 |
+| Tổng | | 57 | 50 |
 
 Phần DMS gồm 11 sự kiện và 143.695 dòng dữ liệu landmark.
 
@@ -27,15 +27,15 @@ Phần DMS gồm 11 sự kiện và 143.695 dòng dữ liệu landmark.
 
 | Chỉ số | Kết quả |
 |---|---:|
-| Tổng số cờ | 41 |
+| Tổng số cờ | 40 |
 | Lỗi bắt buộc phát hiện | 26/26 |
-| Precision bắt buộc | 89,7% |
+| Precision bắt buộc | 92,9% |
 | Recall bắt buộc | 100% |
 | Điểm script bắt buộc | 40/40 |
 | Precision điểm cộng | 100% |
 | Recall điểm cộng | 40% (2/5) |
 
-Kết quả kiểm thử tích hợp: 24/24 unit test đạt.
+Kết quả kiểm thử tích hợp sau sửa cờ GPS: 29/29 unit test đạt.
 
 Checker đã đạt các ngưỡng Precision và Recall của bài lab
 trên lô luyện. Kết quả chấm chính thức trên CAB-B01 vẫn
@@ -56,16 +56,16 @@ kiểm tra các cờ thuộc DMS và hồ sơ.
 
 | Phần | Số cờ | Số cờ đã kiểm tra |
 |---|---:|---:|
-| Hồ sơ | 27 | 24 |
+| Hồ sơ | 26 | 24 |
 | DMS | 19 | 19 |
 | OMS | 12 | 12 |
-| Tổng | 58 | 55 |
+| Tổng | 57 | 55 |
 
 Trong 55 cờ đã kiểm tra, nhóm xác nhận 54 cờ là lỗi thật
 và 1 cờ nhầm. Precision ước lượng trên các cờ đã kiểm
 tra là 54/55 = 98,18%.
 
-Độ bao phủ kiểm tra thủ công đạt 55/58 = 94,83%.
+Độ bao phủ kiểm tra thủ công đạt 55/57 = 96,49%.
 Nhóm đã kiểm tra đủ 12 cờ OMS mức cao và vượt yêu cầu
 tối thiểu 20 issue của bài lab. Công cụ gộp issue trả về
 mã thoát 0.
@@ -114,8 +114,10 @@ Checker cũng chưa xử lý đầy đủ các trường hợp sai vị trí
 ghế do người nghiêng đầu, dây an toàn bị che khuất hoặc
 bounding box chưa bám sát đối tượng.
 
-Trên CAB-L01, nhóm còn ghi nhận một cờ nhầm liên quan đến
-từ khóa GPS và hai cờ thiếu mặt nạ không khớp đáp án.
+Trên CAB-L01, cờ nhầm CAB-L01-032 (ghi chú "GPS tắt"
+không có tọa độ) đã được sửa: quy tắc chỉ cờ GPS kèm cặp
+vĩ độ/kinh độ hợp lệ. Ca có tọa độ thật CAB-L01-031 vẫn
+được phát hiện. Nhóm còn hai cờ thiếu mặt nạ không khớp đáp án.
 
 Đối với Facial Landmark, quy tắc thứ tự dọc có thể báo
 nhầm khi đầu ngẩng lên. Trường hợp cab_1006 được ghi

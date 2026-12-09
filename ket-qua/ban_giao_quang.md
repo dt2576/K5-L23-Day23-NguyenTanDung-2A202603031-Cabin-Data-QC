@@ -2,6 +2,12 @@
 
 Ngô Thị Minh Quang · 2A202603146. Phạm vi theo bảng phân công: TODO-1/2, xác nhận hồ sơ, gộp issue, kiểm chéo landmark và báo cáo cá nhân.
 
+## Cập nhật mới nhất: sửa CAB-L01-032
+
+Đã kéo main tích hợp tại `5d48972` vào Quang. Cờ GPS đơn lẻ đã được sửa trong `hoso_danh_tinh_co_ban`; `GPS tắt` không còn bị coi là lộ vị trí, còn GPS kèm cặp tọa độ hợp lệ vẫn được phát hiện. Cả 29 kiểm thử đều đạt. CAB-L01: 40 cờ, precision bắt buộc 92,9%, recall 100% (26/26). CAB-B01: 57 cờ. Hai report và số liệu Ô 4 đã được cập nhật; 55 issue nhóm giữ nguyên vì không chứa cờ GPS bị bỏ.
+
+Các mục bên dưới ghi lại lần bàn giao ban đầu trước khi nhóm tích hợp; danh sách chờ và số liệu cũ không mô tả trạng thái bản code mới nhất.
+
 ## Đã có
 
 - Code TODO-1/2 và bỏ checker thiếu phiếu cũ khỏi `main()`.
