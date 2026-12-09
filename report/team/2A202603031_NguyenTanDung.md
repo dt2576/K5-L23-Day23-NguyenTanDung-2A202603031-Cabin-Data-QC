@@ -3,163 +3,124 @@
 - MSSV: 2A202603031
 - Họ và tên: Nguyễn Tấn Dũng
 - Tên nhóm: Nhóm 1
-- Vai trò: Trưởng nhóm, phụ trách Facial Landmark QC
+- Vai trò: Trưởng nhóm
 
 ## Phần việc và bằng chứng
 
-### TODO-5 - Kiểm tra cấu trúc Facial Landmark
+Trong bài lab Day 23, tôi phụ trách kiểm tra chất lượng dữ liệu
+Facial Landmark (TODO-5), đồng thời hỗ trợ các thành viên trong
+quá trình tích hợp và hoàn thiện bài nộp của nhóm.
 
-Hoàn thành hàm `todo5_bai3_cau_truc` trong
-[src/kiem_cabin.py](../../src/kiem_cabin.py).
+### Kiểm tra cấu trúc Facial Landmark
 
-Kiểm tra bốn quy tắc bắt buộc:
+Tôi hoàn thành hàm `todo5_bai3_cau_truc` trong
+[src/kiem_cabin.py](../../src/kiem_cabin.py) để kiểm tra:
 
-- `trung_point_id`: phát hiện Point ID xuất hiện nhiều lần.
-- `thieu_skeleton`: phát hiện nhóm skeleton thiếu hoàn toàn.
-- `occ_va_out`: phát hiện điểm đồng thời có occluded=1 và outside=1.
-- `dao_trai_phai`: phát hiện mắt hoặc lông mày bị đảo trái/phải theo ảnh.
+- Point ID bị trùng trong cùng một frame.
+- Thiếu hoàn toàn một nhóm skeleton.
+- Điểm có đồng thời hai thuộc tính occluded và outside.
+- Đảo vị trí mắt và lông mày trái/phải theo ảnh.
 
-Các frame vi phạm liên tiếp được gộp thành khoảng lỗi để giảm
-số lượng cờ và hỗ trợ reviewer kiểm tra.
+Ngoài phần bắt buộc, tôi thực hiện thêm ba quy tắc kiểm tra
+vị trí landmark:
 
-### Phần nâng cao - Kiểm tra vị trí Facial Landmark
+- Điểm nằm ngoài bounding box khuôn mặt.
+- Skeleton dịch chuyển bất thường giữa các frame liên tiếp.
+- Thứ tự vị trí mắt, mũi và miệng.
 
-Hoàn thành hàm `tuychon_bai3_vi_tri` trên nhánh
-`feat/landmark-advanced-qc`.
+Trong quá trình thử nghiệm trên CAB-L01, tôi nhận thấy lỗi
+đảo trái/phải có thể làm phát sinh thêm cờ nhảy điểm. Vì vậy,
+tôi điều chỉnh cách kiểm tra để tránh báo nhầm trên các cặp
+skeleton đã bị đảo, đồng thời vẫn kiểm tra các nhóm còn lại.
 
-Triển khai ba quy tắc:
+Sau khi điều chỉnh, số cờ nhầm của phần nâng cao giảm từ
+2 xuống 0 trên lô luyện. Hai lỗi nâng cao thuộc Facial
+Landmark trong đáp án đều được phát hiện.
 
-- `diem_ngoai_hop`: kiểm tra landmark nằm ngoài bounding box mặt.
-- `nhay_diem`: phát hiện skeleton dịch chuyển vượt 10% chiều rộng mặt
-  giữa hai frame liên tiếp, sau khi trừ chuyển động tâm bounding box.
-- `thu_tu_doc`: kiểm tra thứ tự tọa độ trung bình của mắt, mũi và miệng.
+Kết quả kiểm thử gồm 24/24 unit test tích hợp và 6/6 ca
+kiểm thử giả lập cho phần nâng cao.
 
-Phiên bản V2 loại trừ ảnh hưởng của cặp skeleton mắt hoặc lông mày
-đã bị đảo trái/phải khi kiểm tra nhảy điểm. Các skeleton khác
-vẫn được kiểm tra độc lập.
+### Kiểm tra thủ công trên CAB-B01
 
-Commit nâng cao: `f5c5ba8`.
+Sau khi chạy checker, tôi kiểm tra lại 8 cờ thuộc phạm vi
+Facial Landmark bằng dữ liệu tọa độ, thuộc tính và ảnh
+được xuất từ công cụ xem dữ liệu.
 
-### Kiểm thử và đánh giá trên CAB-L01
+| Clip | Frame | Nội dung kiểm tra | Kết quả |
+|---|---|---|---|
+| cab_1002 | 30-60 | Đảo mắt và lông mày trái/phải | Lỗi thật |
+| cab_1005 | 200-209 | Trùng Point ID 20 | Lỗi thật |
+| cab_1006 | 220-230 | Point ID 27 có occ=1 và out=1 | Lỗi thật |
+| cab_1006 | 20-80 | Thiếu skeleton longmayphai | Lỗi thật |
+| cab_1001 | 180-181 | Viền môi ngoài nhảy điểm | Lỗi thật |
+| cab_1006 | 122-188 | Sai thứ tự dọc | Cờ nhầm theo mẫu kiểm |
+| cab_1007 | 90 | Landmark ngoài hộp mặt | Lỗi thật |
+| cab_1007 | 90-91 | Skeleton sống mũi nhảy điểm | Lỗi thật |
 
-- Kiểm tra cú pháp Python thành công.
-- 24/24 unit test tích hợp đạt.
-- 6/6 ca kiểm thử giả lập phần nâng cao đạt.
-- Các ca giả lập kiểm tra dữ liệu hợp lệ, điểm ngoài hộp,
-  nhảy điểm, đảo trái/phải, nhảy độc lập và thứ tự dọc.
+Kết quả xác nhận 7/8 cờ là lỗi thật, tương đương 87,5%
+trong phạm vi các cờ tôi phụ trách.
 
-Kết quả toàn bộ checker tại các phiên bản đã chạy:
+Hai cờ cuối xuất phát từ cùng một nguyên nhân là Point ID 11
+bị gán sai vị trí tại frame 90.
 
-| Phiên bản | Số cờ | Precision bắt buộc | Recall bắt buộc |
-|---|---:|---:|---:|
-| Baseline | 30 | 26,7% | 30,8% |
-| Sau TODO-5 | 33 | 33,3% | 42,3% |
-| Sau tích hợp | 35 | 96,0% | 92,3% |
-| Nâng cao V1 | 39 | 96,0% | 92,3% |
-| Nâng cao V2 | 37 | 96,0% | 92,3% |
+Chi tiết kiểm tra được lưu tại
+[issue_dung.csv](../../ket-qua/issue_dung.csv), cùng các
+ảnh và dữ liệu đối chứng trong [thư mục bằng chứng](../../ket-qua/issue/).
 
-Kết quả V2 trên CAB-L01:
+### Công việc trưởng nhóm
 
-- Điểm script bắt buộc: 40/40.
-- Bắt đúng 24/26 lỗi bắt buộc.
-- Precision bắt buộc: 96,0%.
-- Recall bắt buộc: 92,3%.
-- Precision điểm cộng: 100%.
-- Recall điểm cộng: 40% (2/5 lỗi điểm cộng toàn lô).
-- Bắt đủ 2/2 lỗi điểm cộng Facial Landmark trong đáp án.
-- Giảm hai cờ nhầm phần nâng cao so với V1.
-- Không còn cờ không khớp đáp án nào.
+Tôi thực hiện phân công công việc, theo dõi tiến độ và tích
+hợp phần code của các thành viên thông qua Pull Request.
 
-Các kết quả trên là của checker tại thời điểm thử nghiệm,
-chưa phải kết quả tích hợp cuối cùng của cả nhóm.
+Sau khi tích hợp, tôi chạy lại checker trên cả hai lô dữ liệu,
+kiểm tra kết quả và tổng hợp danh sách issue của nhóm.
 
-### Human Review trên CAB-B01
+Trong quá trình gộp, tôi xử lý một số lỗi định dạng CSV và
+bổ sung kiểm tra ba cờ OMS mức cao còn thiếu, gồm:
 
-Chạy checker trên lô chấm và thu được 53 cờ tại thời điểm
-thử nghiệm, trong đó có 8 cờ thuộc Facial Landmark.
+- Trùng vị trí ghế.
+- Trẻ được gán ở ghế lái.
+- Thiếu thuộc tính dây an toàn.
 
-Đã kiểm tra dữ liệu CSV, tọa độ landmark và ảnh đại diện,
-ghi kết quả tại [issue_dung.csv](../../ket-qua/issue_dung.csv).
+Kết quả kiểm tra bổ sung được lưu tại
+[issue_leader.csv](../../ket-qua/issue_leader.csv).
 
-| Issue | Clip | Frame | Quy tắc | Kết quả |
-|---|---|---|---|---|
-| DUNG-01 | cab_1002 | 30-60 | dao_trai_phai | Lỗi thật |
-| DUNG-02 | cab_1005 | 200-209 | trung_point_id | Lỗi thật |
-| DUNG-03 | cab_1006 | 220-230 | occ_va_out | Lỗi thật |
-| DUNG-04 | cab_1006 | 20-80 | thieu_skeleton | Lỗi thật |
-| DUNG-05 | cab_1001 | 180-181 | nhay_diem | Lỗi thật |
-| DUNG-06 | cab_1006 | 122-188 | thu_tu_doc | Cờ nhầm theo review lấy mẫu |
-| DUNG-07 | cab_1007 | 90 | diem_ngoai_hop | Lỗi thật |
-| DUNG-08 | cab_1007 | 90-91 | nhay_diem | Lỗi thật |
-
-Bằng chứng cụ thể:
-
-- DUNG-01: 31/31 frame đảo cả mắt và lông mày trái/phải.
-- DUNG-02: Point ID 20 thuộc group F1 xuất hiện hai lần
-  trong 10/10 frame.
-- DUNG-03: Point ID 27 có occluded=1 và outside=1
-  trong 11/11 frame.
-- DUNG-04: 61/61 frame thiếu hoàn toàn skeleton longmayphai.
-  Frame 50 chỉ có 45/50 điểm.
-- DUNG-05: Viền môi ngoài dịch chuyển 45,15 px và 44,99 px
-  qua hai lần chuyển tiếp, vượt ngưỡng 24,84 px.
-  Đối chiếu ảnh xác nhận frame 180 bị gán sai.
-- DUNG-06: 67/67 frame có head=up. Đối chiếu ba ảnh đại diện
-  tại frame 122, 155 và 188 chưa thấy landmark bị gán sai rõ ràng.
-  Ghi nhận cờ nhầm do ngoại lệ tư thế đầu dựa trên review lấy mẫu.
-- DUNG-07: Point ID 11 có X=851,9 trong khi cạnh phải bounding
-  box là X=773,6; vượt ra ngoài 78,3 px.
-- DUNG-08: Point ID 11 rời khỏi sống mũi tại frame 90 và trở
-  lại vị trí bình thường tại frame 91. Cùng nguyên nhân với DUNG-07.
-
-Tổng kết Human Review:
-
-- Đã review 8/8 cờ thuộc phạm vi cá nhân.
-- 7 cờ lỗi thật và 1 cờ nhầm.
-- Tỷ lệ cờ đúng phần bắt buộc: 4/4 (100%).
-- Tỷ lệ cờ đúng phần nâng cao: 3/4 (75%).
-- Tỷ lệ cờ đúng tổng thể cá nhân: 7/8 (87,5%).
-- Lưu 12 ảnh PNG và 1 CSV bằng chứng trong `ket-qua/issue/`.
-- Kiểm tra 8/8 đường dẫn bằng chứng tồn tại.
-
-Hai cờ DUNG-07 và DUNG-08 có cùng nguyên nhân gốc,
-không tính là hai lỗi annotation độc lập.
-
-Không xác định Recall trên CAB-B01 do chưa có đáp án chuẩn.
+Nhóm đã tổng hợp được 55 issue riêng biệt và đáp ứng điều kiện
+kiểm tra toàn bộ cờ OMS mức cao.
 
 ## Điều rút ra
 
-Cờ do checker sinh ra chỉ là nghi vấn, không phải kết luận cuối cùng.
-Các lỗi cấu trúc như trùng Point ID, thiếu skeleton hoặc mâu thuẫn
-thuộc tính có thể kiểm chứng trực tiếp bằng CSV. Các lỗi hình học
-cần kết hợp tọa độ với ảnh hoặc video.
+Qua bài lab này, tôi hiểu rõ hơn sự khác nhau giữa việc phát
+hiện lỗi bằng quy tắc và việc xác nhận lỗi bằng kiểm tra
+thủ công.
 
-Ví dụ, tại cab_1001 frame 180, skeleton viền môi ngoài dịch chuyển
-vượt ngưỡng trong khi khuôn mặt và các skeleton khác gần như
-không thay đổi. Ảnh trước và sau xác nhận landmark bị gán sai,
-không phải chuyển động thật của miệng.
+Ví dụ, tại cab_1001 frame 180, checker phát hiện viền môi
+ngoài dịch chuyển khoảng 45 pixel, vượt ngưỡng 24,84 pixel.
+Khi so sánh với hai frame liền kề, tôi xác nhận các điểm môi
+ngoài bị lệch khỏi vị trí thực tế trong khi khuôn mặt gần như
+không thay đổi. Đây là lỗi gán nhãn.
 
-Ngược lại, tại cab_1006 frame 122-188, quy tắc thứ tự dọc phát cờ
-do tọa độ Y trung bình của sống mũi nhỏ hơn mắt. Tuy nhiên,
-67/67 frame có head=up và ba ảnh đại diện chưa cho thấy lỗi
-landmark rõ ràng. Đây là trường hợp cần xét thêm tư thế đầu.
+Ngược lại, tại cab_1006, checker báo sai thứ tự mắt, mũi và
+miệng trong đoạn frame 122-188. Khi kiểm tra ba ảnh đại diện
+và trạng thái head=up của toàn đoạn, tôi nhận thấy đây có
+thể là ngoại lệ do tư thế đầu thay vì lỗi landmark.
 
-Một hạn chế khác là việc loại trừ cặp skeleton bị đảo trái/phải
-có thể bỏ lọt lỗi nhảy độc lập xảy ra đồng thời trên chính cặp đó.
+Ngoài ra, khi kiểm tra các ảnh không bị đánh cờ, nhóm phát hiện
+ảnh OMS 36 có trẻ trong ghế trẻ em nhưng thiếu nhãn person.
+Điều này cho thấy việc chỉ kiểm tra các annotation đã tồn tại
+không đủ để phát hiện mọi lỗi của dữ liệu.
 
-Trong thực tế, cần xây dựng công cụ review hiển thị ảnh,
-quy tắc, tọa độ và bằng chứng tương ứng với từng cờ để reviewer
-có thể tự xác nhận mà không phụ thuộc vào AI hoặc phải chạy
-nhiều đoạn lệnh thủ công.
+Tôi nhận thấy quá trình Human Review hiện tại còn mất thời gian
+do phải chạy nhiều câu lệnh riêng để xem ảnh và đọc tọa độ.
+Hướng cải thiện của tôi là xây dựng công cụ hỗ trợ reviewer
+hiển thị trực tiếp cờ, quy tắc và bằng chứng tương ứng, giúp
+người kiểm tra có thể tự đưa ra kết luận.
 
-## Bàn giao và phần còn chờ
+## Bàn giao
 
-- Hoàn thành TODO-5 và phần kiểm tra Facial Landmark nâng cao.
-- Hoàn thành kiểm thử và Human Review cá nhân.
-- Bàn giao issue_dung.csv và 13 file bằng chứng.
-- Chờ kiểm chéo và merge PR nâng cao vào main.
-- Với vai trò trưởng nhóm, tiếp tục kiểm tra bàn giao các thành viên,
-  tích hợp 7 TODO, tái tạo report và tổng hợp báo cáo nhóm.
-- Thực hiện Ô 5 tự chấm riêng, không đưa file tự chấm lên Git.
+- Mã nguồn TODO-5 và các quy tắc Facial Landmark nâng cao.
+- Kết quả kiểm thử trên CAB-L01 và CAB-B01.
+- Danh sách issue cá nhân và bằng chứng kiểm tra.
+- Ba issue OMS bổ sung và báo cáo tổng hợp của nhóm.
 
-Không thay đổi dữ liệu annotation gốc trong quá trình QC.
+Dữ liệu đầu vào được giữ nguyên trong suốt quá trình kiểm tra.
