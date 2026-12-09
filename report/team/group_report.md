@@ -101,6 +101,8 @@ tương đương 20% trong phạm vi mẫu kiểm tra.
 Do số lượng mẫu còn nhỏ và chỉ thuộc OMS, kết quả này
 không đại diện cho tỷ lệ lỗi lọt của toàn bộ lô.
 
+Quang đã kiểm chéo 8 cờ landmark của Dũng: đồng ý 7 lỗi thật và 1 cờ nhầm theo mẫu. Bằng chứng và giới hạn lấy mẫu tại [kiem_cheo_landmark_quang.csv](../../ket-qua/kiem_cheo_landmark_quang.csv). Hùng đã xác nhận kiểm chéo 24 cờ hồ sơ tại mục 4 báo cáo cá nhân của Hùng. Danh sách issue đã cập nhật ghi chú kiểm chéo tương ứng.
+
 ## 3. Rủi ro đã biết
 
 Qua quá trình kiểm tra, nhóm nhận thấy checker vẫn có

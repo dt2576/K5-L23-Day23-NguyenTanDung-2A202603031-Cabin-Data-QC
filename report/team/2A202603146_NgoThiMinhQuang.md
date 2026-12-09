@@ -2,38 +2,40 @@
 
 - MSSV: 2A202603146
 - Họ và tên: Ngô Thị Minh Quang
-- Tên nhóm: Nhóm 1
+- Nhóm: Nhóm 1
 
 ## Phần việc và bằng chứng
 
-Hoàn thành `todo1_hoso_phieu` và `todo2_hoso_chia_tap_ma_tran` trong `src/kiem_cabin.py`, bỏ lời gọi checker thiếu phiếu cơ bản trong `main()`. TODO-1 chỉ yêu cầu phiếu cho real; kiểm mã phiếu, đúng người, 6 tick, người tick và trạng thái đã rút. TODO-2 kiểm synthetic trong test, rò rỉ người giữa train/test và ma trận clip real. Dữ liệu phát hành dùng `source=synth`; code hỗ trợ cả `synth` và `synthetic`.
+Hoàn thành TODO-1/2 trong `src/kiem_cabin.py`, bỏ lời gọi checker thiếu phiếu cơ bản. TODO-1 chỉ kiểm phiếu cho real; kiểm mã tồn tại, đúng người, đủ sáu tick, người tham gia tự tick và phiếu chưa rút. TODO-2 kiểm synthetic trong test, rò rỉ cùng người giữa train/test và ma trận clip real theo phụ kiện/ánh sáng. Dữ liệu phát hành ghi `synth`; code hỗ trợ cả `synth` và `synthetic`.
 
-Đã chạy các ca đối chứng trong `tests/test_metadata_qc.py`: 5 ca phiếu sai ra đúng 5 cờ; 5 ca hợp lệ không ra cờ. Có thêm kiểm từng tick, nhân viên tick thay, giá trị `synth`, độ phủ đúng ngưỡng và rò rỉ người. Trên CAB-L01, riêng TODO-1/2 tạo 17 cờ, ghép được 9/9 lỗi thuộc phạm vi với 8 cờ trùng theo grader, không có cờ nhầm: precision 100%, recall 100% cho riêng phần này. Các tỷ lệ này không đại diện toàn script.
+Riêng TODO-1/2 trên CAB-L01: 17 cờ, khớp 9/9 lỗi thuộc phạm vi, không có cờ nhầm; 8 cờ trùng theo grader do nhiều file dùng chung phiếu. Trên CAB-B01 đã đối chiếu 24 issue hồ sơ trong `ket-qua/issue_quang.csv`; bảng rà soát tái tạo tại `ket-qua/doi_chieu_hoso_quang.csv` cho kết quả 24/24 khớp nguồn. Hùng đã xác nhận kiểm chéo 24/24 tại mục 4 của `report/team/2A202603147_NguyenTrongHung.md`; ghi chú issue đã cập nhật theo bằng chứng này.
 
-Trên CAB-B01, riêng TODO-1/2 tạo 24 cờ. Đã đối chiếu bảng manifest, phiếu, chia tập, người tham gia và mục tiêu; ghi 24 issue hồ sơ vào `ket-qua/issue_quang.csv`, gộp vào `ket-qua/issue_list.csv`. Mỗi issue có khóa dòng, cột, bằng chứng, điều khoản và việc cần làm. Ví dụ: `cab_2033.mp4` thiếu phiếu, `cab_2094.mp4` dùng C001 của P001 nhưng manifest ghi P002, C021 đã rút, C026 thiếu tick `rut_lai`, C045 do `nhan_vien` tick. P002 xuất hiện trong train và test. Ba ô khẩu trang thiếu là `dem_ir` 7/10, `nang_gat` 0/10 và `ham` 8/10.
+Ví dụ: C001 thuộc P001 nhưng file cab_2094 ghi P002; C021 đã rút; C026 thiếu tick rut_lai; C045 do nhân viên tick. P002 có dữ liệu ở train và test. Các ô khẩu trang thiếu: dem_ir 7/10, nang_gat 0/10, ham 8/10.
 
-Viết `src/gop_issue.py` để gộp CSV đã xác nhận, loại cờ trùng, phát hiện quyết định mâu thuẫn, issue không còn trong report và cờ OMS cao chưa được kiểm. Công cụ không suy ra kết luận từ cờ máy.
+Sửa cờ nhầm CAB-L01-032: `GPS tắt` không chứa tọa độ nên không còn cờ danh tính. Ca CAB-L01-031 chứa `GPS 10.7769,106.7009` vẫn được phát hiện. Quy tắc cơ bản kiểm cặp số sau GPS ngăn cách bằng phẩy hoặc chấm phẩy, vĩ độ trong [-90,90], kinh độ trong [-180,180]; chưa bao phủ mọi cách ghi tọa độ như DMS hoặc không có từ GPS.
 
-Rà soát bổ sung bằng `src/doi_chieu_hoso_quang.py`, đối chiếu trực tiếp bảng nguồn và không gọi TODO-1/2: 24/24 issue khớp dữ liệu. Kết quả lưu tại `ket-qua/doi_chieu_hoso_quang.csv`. Tài liệu `report/team/2A202603146_GiaiThichQuyTac.md` giải thích quy tắc, ví dụ và cách đọc chỉ số để ôn lại phần việc. Toàn bộ 18 bài kiểm thử hiện tại đều đạt. Các bằng chứng này không thay xác nhận kiểm chéo của Hùng.
+## Kiểm chéo landmark của Dũng
 
-## Điều rút ra
+Đã đối chiếu 8 issue DUNG-01…08 bằng bảng tọa độ và các ảnh bằng chứng, lưu kết quả tại `ket-qua/kiem_cheo_landmark_quang.csv`. Đồng ý 7 cờ lỗi thật và 1 cờ nhầm:
 
-Một mã phiếu tồn tại chưa chứng minh file được dùng hợp lệ: cần kiểm đúng người và trạng thái/tick. Synthetic không có phiếu là hợp lệ nhưng synthetic ở test vẫn là lỗi chia tập. Nhiều file dùng chung phiếu sai cần được rà từng file; grader có thể gom chúng thành một lỗi gốc.
+- DUNG-01: đảo mắt/lông mày theo ảnh; kiểm ảnh f45 và dữ liệu 31/31 frame.
+- DUNG-02: Point ID 20 lặp trong 10/10 frame; đối chiếu f205 và bảng điểm.
+- DUNG-03: điểm 27 bật đồng thời occluded/outside trong 11/11 frame. Xác nhận xung đột cấu trúc; cần video khi chọn visibility sửa đúng.
+- DUNG-04: thiếu nhóm longmayphai trong 61/61 frame; ảnh f50 thấy vùng lông mày nhưng thiếu điểm.
+- DUNG-05: viền môi ngoài lệch ở f180; xem ba ảnh f179/180/181 và tâm nhóm điểm.
+- DUNG-06: cờ nhầm theo mẫu f122/155/188 khi head=up; cả đoạn có 67/67 nhãn head=up. Giữ nhãn theo bằng chứng lấy mẫu, không khẳng định đã xem từng frame.
+- DUNG-07/08: Point ID 11 nhảy khỏi sống mũi ở f90 rồi trở lại f91; cùng nguyên nhân gốc, không coi là hai lỗi gốc độc lập.
 
-## Bàn giao ban đầu trước tích hợp
+## Gộp và soát hồ sơ nộp
 
-Hùng chưa kiểm chéo các issue hồ sơ. Dũng chưa cung cấp kết quả TODO-5 để Quang kiểm chéo landmark. TODO-3…7 còn trống trong checkout này, vì vậy report hiện tại chưa phải report nhóm cuối.
+Dùng `src/gop_issue.py` gộp sáu nguồn issue: Quang, Trại, Dũng, Hương, Hùng và leader. Bản cuối `ket-qua/issue_list.csv` có 55 cờ riêng biệt theo khóa phần/đối tượng/vị trí/quy tắc; mã I-001…I-055 giữ nguyên. Có mẫu cả hồ sơ/DMS/OMS và đủ 12/12 OMS cao. Công cụ gộp thoát 0; không tự tạo quyết định từ cờ máy. Ghi chú 24 hồ sơ và 8 landmark được cập nhật với bằng chứng kiểm chéo.
 
-Toàn script hiện tại trên CAB-L01: 25 cờ, precision bắt buộc 94,1%, recall 61,5% (16/26), chưa đạt recall 80% của nhóm. CAB-B01 hiện có 32 cờ; không có đáp án để tính điểm lô chấm. Issue list hiện có 24 cờ hồ sơ nhưng còn thiếu xác nhận OMS cao: ảnh 3 `ann=15;18` (`trung_ghe`), ảnh 9 `ann=51` (`tre_ghe_lai`), ảnh 12 `ann=85` (`thieu_thuoc_tinh`), cùng mẫu DMS/landmark.
+Toàn bộ 29 kiểm thử đều đạt. Report tái tạo: CAB-L01 40 cờ, precision bắt buộc 92,9%, recall 100% (26/26), 40/40 điểm script trên lô luyện; CAB-B01 57 cờ. Đây không phải điểm chấm chính thức CAB-B01. Hai report và Ô 4 khớp các số liệu này. Dữ liệu đầu vào giữ nguyên.
 
-Sau khi ghép code và nhận CSV kiểm của các thành viên, chạy lại report rồi gộp lại issue. Chưa chốt Ô 4 hoặc quyết định lô thay Dũng. Ô 5 đặt trong `local/`, cần cá nhân tự chấm và nộp riêng; chưa nộp LMS.
+## Điều rút ra và giới hạn
 
-## Cập nhật sau khi kéo bản tích hợp và sửa cờ GPS
+Phiếu tồn tại chưa chứng minh file được dùng hợp lệ; phải kiểm đúng người, tick và trạng thái. Synthetic không cần phiếu nhưng không được vào test. Cờ máy vẫn cần xem ngữ cảnh: GPS đơn lẻ không tiết lộ tọa độ; thứ tự dọc landmark có ngoại lệ ngẩng đầu. Bảng kiểm chéo ghi rõ trường hợp chỉ xem mẫu.
 
-Đã cập nhật nhánh Quang theo main tại `5d48972`, nhận đủ TODO-1…7 và các issue nhóm đã gộp. Những số liệu và mục chờ phía trên mô tả lần bàn giao ban đầu.
+## Nộp riêng cá nhân
 
-Sửa `hoso_danh_tinh_co_ban`: không gắn cờ chỉ vì có chữ GPS. Chỉ nhận GPS kèm cặp số vĩ độ/kinh độ, ngăn cách bởi dấu phẩy hoặc chấm phẩy, với vĩ độ trong [-90, 90] và kinh độ trong [-180, 180]. Giữ nguyên kiểm tên dạng Ho_Ten. Quy tắc cơ bản chưa bao phủ mọi cách ghi tọa độ như DMS hoặc tọa độ không có từ GPS.
-
-Ca CAB-L01-032 (`cab_2019.mp4`, ghi chú `GPS tắt`) không còn cờ; CAB-L01-031 (`cab_2006.mp4`, `GPS 10.7769,106.7009`) vẫn có cờ danh tính. Thêm 5 bài kiểm thử hồi quy, kiểm cả GPS đơn lẻ, tọa độ thật, số ngoài miền, tọa độ thiếu và tên người. Cả 29 bài kiểm thử tích hợp đều đạt.
-
-Report tái tạo sau sửa: CAB-L01 có 40 cờ; precision bắt buộc 92,9%, recall 100% (26/26), điểm script bắt buộc 40/40 trên lô luyện. CAB-B01 có 57 cờ, chỉ bỏ cờ GPS không có tọa độ so với bản main trước sửa; dữ liệu đầu vào giữ nguyên. Issue list nhóm vẫn có 55 dòng, không chứa cờ GPS vừa bỏ. Đây là sửa lỗi checker, không phải sửa nhãn hoặc hồ sơ nguồn.
+Ô 5 từ Day16 đến Day23 có sáu dòng kỹ năng trong `local/tu_cham_2A202603146.csv`. Đã chuẩn bị bằng chứng và việc cần làm dựa trên dữ liệu hiện có; điểm tự đánh giá và bằng chứng Day16–22 chưa được cá nhân xác nhận, nên chưa coi là bản hoàn tất để nộp. Theo SUBMISSION.md, tệp này nộp riêng LMS, không đưa lên Git. Mỗi người tự nộp URL fork bằng tài khoản LMS của mình. Chưa có thao tác nộp LMS; trưởng nhóm cần tích hợp bản nhánh Quang mới nhất trước khi chốt commit nộp.
