@@ -1,6 +1,5 @@
 phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
 hoso,cab_2006.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
-hoso,cab_2019.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
 hoso,Le_Thi_Hoa_dms02.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
 dms,cab_9003,100-239,end_nho_hon_start,cao,DMS,dòng 5: end < start
 dms,cab_9004,48-53,su_kien_qua_ngan,cao,DMS,dòng 6: eyes_closed 6 frame
@@ -24,3 +23,19 @@ hoso,P003,split,ro_ri_nguoi,cao,Ô 3,Cùng person_id xuất hiện ở train và
 hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,0 clip real / mục tiêu 5
 hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,3 clip real / mục tiêu 5
 hoso,ma_tran,khong|ham,o_thieu,tb,Ô 1,0 clip real / mục tiêu 5
+dms,cab_9001,156-213,su_kien_vs_frame,cao,DMS,dòng 2: yawn chỉ có 0/58 frame mouth=yawn
+dms,cab_9001,56-113,frame_thieu_su_kien,cao,DMS,mouth=yawn liên tục 58 frame không có sự kiện yawn phủ >= 1/2
+dms,cab_9002,80-123,frame_thieu_su_kien,cao,DMS,eye=closed liên tục 44 frame không có sự kiện eyes_closed phủ >= 1/2
+dms,cab_9004,120-159,su_kien_vs_frame,cao,DMS,dòng 7: eyes_closed có 18/40 frame eye=open
+dms,cab_9004,142-159,ear_vs_nhan,cao,DMS × Bài 3,mattrai: EAR min=0.032 < 45%×0.300 (0.135); matphai: EAR min=0.020 < 45%×0.306 (0.137)
+dms,cab_9002,160-190,dao_trai_phai,cao,Bài 3,Nghi van dao trai/phai theo anh
+dms,cab_9003,300-310,occ_va_out,cao,Bài 3,Diem vua Occluded vua Outside
+dms,cab_9003,40-49,trung_point_id,cao,Bài 3,Point ID bi trung
+oms,3,ann=19,thieu_mat_na,cao,Bài 2,belt=fastened ở S4 nhưng không có mặt nạ diagonal; person occluded: mở ảnh xem ngực có bị che không (nếu che thì belt nên là unknown) và seat có đúng theo hông không
+oms,8,ann=43,thieu_mat_na,cao,Bài 2,belt=fastened ở S1 nhưng không có mặt nạ diagonal
+oms,9,ann=49;48,mat_na_phu_tay,cao,Bài 2,"cổ tay Visible nằm trong mặt nạ diagonal: 10(995,598)"
+oms,13,ann=73,thieu_mat_na,cao,Bài 2,belt=fastened ở S4 nhưng không có mặt nạ diagonal; person occluded: mở ảnh xem ngực có bị che không (nếu che thì belt nên là unknown) và seat có đúng theo hông không
+oms,10,ann=54,pose_dao_lr,cao,Bài 4,"đảo L/R theo ảnh: vai(x7=1062.3>=x6=888.5), hong(x13=1030.9>=x12=916.4)"
+oms,12,ann=69,pose_thieu_scope,cao,Bài 4,"chỉ 5 điểm Visible, thiếu UNCERTAIN_SCOPE"
+dms,cab_9001,150-151,nhay_diem,tb,Bài 3,Skeleton nhay qua 10% be rong mat
+dms,cab_9004,260-260,diem_ngoai_hop,tb,Bài 3,Landmark nam ngoai hop mat
