@@ -1,0 +1,7 @@
+﻿nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Đã thực hành thu thập, lựa chọn và tổ chức dữ liệu theo yêu cầu của bài lab.",Rà soát tiêu chí lựa chọn nguồn dữ liệu và phương pháp kiểm tra chất lượng đầu vào.
+Synthetic & domain gap,Day 17–18,3,"Đã tạo 25 ảnh synthetic và thử nghiệm các cấu hình augmentation, cải thiện AP50 từ 42% lên 49,8%.",Rà soát ảnh trùng và đánh giá lại chất lượng dữ liệu synthetic trước khi đưa vào tập huấn luyện.
+Pipeline & active learning,Day 19,3,"Đã thực hiện bốn vòng Active Learning và phân tích các trường hợp bỏ sót, dự đoán thừa và sai lớp đối tượng.",Ôn lại cách tính uncertainty và giải thích tiêu chí lựa chọn mẫu qua từng vòng lặp.
+Road elements & SVM,Day 20,2,"Đã điều phối công việc nhóm, tổng hợp kết quả IAA, thực hiện QC và đề xuất quyết định Rework.",Rà soát các trường hợp bất đồng khi gán nhãn và đối chiếu với guideline.
+Gán nhãn DMS & OMS,Day 21–22,3,"Đã thực hiện gán nhãn DMS, chuẩn hóa dữ liệu và tổng hợp kết quả kiểm tra chất lượng OMS.","Rà soát các trường hợp ngoại lệ về che khuất, Facial Landmark và dây an toàn."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Đã hoàn thành TODO-5, xây dựng quy tắc Facial Landmark nâng cao, tích hợp checker và tổng hợp 55 issue của nhóm.",Phân tích lại các trường hợp báo nhầm và bỏ lọt nhằm cải thiện quy trình Human Review.
